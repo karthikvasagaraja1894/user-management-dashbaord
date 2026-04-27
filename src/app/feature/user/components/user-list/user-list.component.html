@@ -1,0 +1,81 @@
+
+<!-- search wrapper -->
+<div class="search-container">
+  <span class="search-icon">🔍</span>
+  <input
+    type="text"
+    [(ngModel)]="searchTerm"
+    placeholder="Search by name or email..."
+    class="search-input">
+</div>
+
+<ng-container *ngIf="(users$ | async) as users">
+ <ng-container *ngIf="(users | search: searchTerm) as filteredUsers">
+
+  <app-user-item
+  *ngFor="let user of filteredUsers | paginate: currentPage: pageSize"
+  [user]="user"
+  (edit)="onEdit($event)"
+  (delete)="onDeleteRequest($event)">
+</app-user-item>
+
+<app-empty-state
+      *ngIf="filteredUsers.length === 0 && searchTerm"
+      icon="🔍"
+      message="No users match your search.">
+</app-empty-state>
+
+ <app-empty-state
+    *ngIf="filteredUsers.length === 0"
+    icon="👤"
+    message="No users found. Add one!">
+  </app-empty-state>
+
+   <!-- pagination controls -->
+    <div class="pagination" *ngIf="filteredUsers.length > pageSize">
+
+      <!-- previous button -->
+      <button
+        class="page-btn"
+        [class.disabled]="currentPage === 1"
+        (click)="goToPage(currentPage - 1, filteredUsers.length)">
+        ‹ Prev
+      </button>
+
+      <!-- page numbers -->
+      <button
+        *ngFor="let page of getPageNumbers(filteredUsers.length)"
+        class="page-btn"
+        [class.active]="page === currentPage"
+        (click)="goToPage(page, filteredUsers.length)">
+        {{ page }}
+      </button>
+
+      <!-- next button -->
+      <button
+        class="page-btn"
+        [class.disabled]="currentPage === getTotalPages(filteredUsers.length)"
+        (click)="goToPage(currentPage + 1, filteredUsers.length)">
+        Next ›
+      </button>
+
+    </div>
+
+    <!-- user count -->
+    <div class="user-count" *ngIf="filteredUsers.length > 0">
+      Showing {{ (currentPage - 1) * pageSize + 1 }}
+      - {{ Math.min(currentPage * pageSize, filteredUsers.length) }}
+      of {{ filteredUsers.length }} users
+    </div>
+</ng-container>
+</ng-container>
+
+<!-- confirmation dialog -->
+<app-confirmation-dialog
+  [show]="showDialog"
+  [userName]="selectedUserName"
+  (confirmed)="onConfirmDelete()"
+  (cancelled)="onCancelDelete()">
+</app-confirmation-dialog>
+
+<app-toast [message]="toastMessage" [show]="showToast"></app-toast>

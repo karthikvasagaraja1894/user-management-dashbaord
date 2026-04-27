@@ -86,5 +86,12 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "7901f0ee-0f94-47af-9fc1-8bfbb4398c57",
+     "cache": {
+    "enabled": false
+  } 
+
   }
 }

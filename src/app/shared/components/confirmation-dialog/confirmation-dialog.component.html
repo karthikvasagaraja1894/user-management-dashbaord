@@ -1,0 +1,14 @@
+<div class="overlay" *ngIf="show">
+  <div class="dialog">
+
+    <p class="dialog-message">
+      Are you sure you want to delete <strong>{{ userName }}</strong>?
+    </p>
+
+    <div class="dialog-actions">
+      <button class="btn-confirm" (click)="confirmed.emit()">Confirm</button>
+      <button class="btn-cancel" (click)="cancelled.emit()">Cancel</button>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,19 @@
+
+<div class="user-row">
+  <div class="user-info">
+    {{ user.name }} - {{ user.email }}
+  </div>
+
+  <div class="actions">
+    <app-user-action
+      label="Edit"
+      (action)="edit.emit(user)">
+    </app-user-action>
+
+    <app-user-action
+      label="Delete"
+      type="danger"
+      (action)="delete.emit(user)">
+    </app-user-action>
+  </div>
+</div>
