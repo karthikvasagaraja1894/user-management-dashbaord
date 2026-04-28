@@ -12,6 +12,7 @@ import { UserActionComponent } from '../../../../shared/components/button/user-a
 export class UserItemComponent {
 
 @Input() user!: User;
+@Input()isAdmin: boolean = false;
 
 @Output() edit = new EventEmitter<User>();
 @Output() delete = new EventEmitter<User>();

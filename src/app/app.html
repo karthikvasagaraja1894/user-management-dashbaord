@@ -1,2 +1,9 @@
-<app-navbar></app-navbar>
+<!-- <app-navbar></app-navbar>
+<router-outlet /> -->
+
+<!-- ✅ Hide navbar on login page -->
+@if (auth.isLoggedIn()) {
+  <app-navbar></app-navbar>
+}
+
 <router-outlet />

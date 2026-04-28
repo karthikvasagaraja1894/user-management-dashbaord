@@ -1,0 +1,61 @@
+<div class="login-container">
+  <div class="login-card">
+
+    <h2>Welcome Back 👋</h2>
+    <p class="subtitle">Sign in to User Management Dashboard</p>
+
+    <!-- Demo credentials hint -->
+    <div class="demo-hint">
+      <strong>Demo Credentials:</strong><br>
+      Admin: admin / admin123<br>
+      Viewer: viewer / viewer123
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <!-- Username -->
+      <div class="form-group">
+        <label>Username</label>
+        <input
+          type="text"
+          formControlName="username"
+          [class.invalid]="username.invalid && username.touched"
+          placeholder="Enter username">
+        @if (username.invalid && username.touched) {
+          <div class="error">
+            <span>Username is required</span>
+          </div>
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label>Password</label>
+        <input
+          type="password"
+          formControlName="password"
+          [class.invalid]="password.invalid && password.touched"
+          placeholder="Enter password">
+        @if (password.invalid && password.touched) {
+          <div class="error">
+            <span>Password is required</span>
+          </div>
+        }
+      </div>
+
+      <!-- Submit using shared button -->
+      <div class="form-actions">
+        <app-user-action
+          label="Login"
+          type="primary"
+          (action)="onSubmit()">
+        </app-user-action>
+      </div>
+
+    </form>
+
+    <!-- Shared toast for error -->
+    <app-toast [message]="toastMessage" [show]="showToast"></app-toast>
+
+  </div>
+</div>

@@ -1,0 +1,14 @@
+.unauth-container {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.unauth-card {
+  text-align: center;
+  padding: 2rem;
+}
+
+h1 { font-size: 2rem; margin-bottom: 1rem; }
+p { color: #666; margin-bottom: 1.5rem; }
